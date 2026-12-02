@@ -5,8 +5,8 @@
   "description": "Movie Services API",
   "main": "src/index.js",
   "scripts": {
-    "dev": "tsx --experimental-modules src/app.ts",
-    "test": "test"
+    "dev": "tsx --experimental-modules src/index.ts",
+    "test": "jest --verbose --detectOpenHandles ./test"
   },
   "repository": {
     "type": "git",
@@ -24,10 +24,18 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/preset-env": "^8.1.4",
+    "@babel/preset-typescript": "^8.0.7",
+    "@jest/globals": "^30.5.2",
     "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
+    "babel-jest": "^30.5.2",
     "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.15"
   }
 }
