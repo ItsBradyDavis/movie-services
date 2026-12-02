@@ -26,3 +26,15 @@ export const listMovies = async (page = 0) => {
 
     return movies;
 };
+
+export const getMovieByMovieID = async (movieId: number) => {
+    if(!db) {
+        init();
+    };
+
+    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, budget FROM movies WHERE movieId = ${movieId}`);
+
+    const movie = await statement.get();
+
+    return movie;
+}
