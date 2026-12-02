@@ -22,8 +22,6 @@
     "better-sqlite3": "^13.2.0",
     "express": "^5.3.0",
     "sequelize": "^6.37.8",
-    "sqlite": "^5.1.1",
-    "sqlite3": "^6.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
