@@ -1,0 +1,32 @@
+{
+  "name": "movie-services",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Movie Services API",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/app.ts",
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItsBradyDavis/movie-services.git"
+  },
+  "author": "Brady Davis",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ItsBradyDavis/movie-services/issues"
+  },
+  "homepage": "https://github.com/ItsBradyDavis/movie-services#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0"
+  }
+}
