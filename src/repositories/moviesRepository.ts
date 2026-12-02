@@ -1,0 +1,28 @@
+import Database, {Database as DbType} from "better-sqlite3";
+import path from "path";
+const __dirname = import.meta.dirname;
+
+let db: DbType;
+
+const PAGE_LIMIT = 50
+
+const init = () => {
+    db = new Database(path.resolve(__dirname, 'movies.db'), {fileMustExist: true});
+};
+
+/**
+* List is paginated: 50 movies per page, the page can be altered with the `page` query params
+* Columns should include: imdb id, title, genres, release date, budget
+* Budget is displayed in dollars
+ */
+export const listMovies = async (page = 0) => {
+    if(!db) {
+        init();
+    };
+
+    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, budget FROM movies LIMIT ${PAGE_LIMIT} OFFSET ${page * PAGE_LIMIT}`);
+
+    const movies = await statement.all();
+
+    return movies;
+};

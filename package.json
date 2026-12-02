@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "tsx --experimental-modules src/index.ts",
-    "test": "jest --verbose --detectOpenHandles ./test"
+    "test": "jest --verbose ./test"
   },
   "repository": {
     "type": "git",
@@ -19,23 +19,28 @@
   },
   "homepage": "https://github.com/ItsBradyDavis/movie-services#readme",
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "express": "^5.3.0",
     "sequelize": "^6.37.8",
-    "sqlite3": "^6.0.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
     "@babel/preset-env": "^8.1.4",
     "@babel/preset-typescript": "^8.0.7",
     "@jest/globals": "^30.5.2",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/chance": "^1.1.8",
     "@types/express": "^5.0.6",
     "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "babel-jest": "^30.5.2",
+    "chance": "^1.1.13",
     "eslint": "^10.16.0",
     "jest": "^30.5.2",
     "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
     "tsx": "^4.23.15"
   }
 }
