@@ -8,7 +8,7 @@ import Chance from 'chance';
 describe('/movies GET', () => {
     let app: Express,
         chance = new Chance(),
-        expectedMovies;
+        expectedMovies: any[];
     beforeAll(async () => {
         app = await startServer();
     });
@@ -53,5 +53,6 @@ describe('/movies GET', () => {
         const response = await request(app).get('/movies');
 
         expect(response.status).toBe(200);
+        expect(response.body.data).toStrictEqual(expectedMovies);
     });
 });

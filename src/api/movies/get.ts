@@ -27,7 +27,7 @@ export const handler = async (req: Request, res: Response) => {
             data: movies
         })
     } catch (error: unknown) {
-        const err = error as Error
+        const err = error as Error;
         return res.status(500).json({
             message: 'Unexpected error',
             error: err.message

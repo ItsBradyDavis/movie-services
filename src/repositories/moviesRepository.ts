@@ -20,9 +20,28 @@ export const listMovies = async (page = 0) => {
         init();
     };
 
-    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, budget FROM movies LIMIT ${PAGE_LIMIT} OFFSET ${page * PAGE_LIMIT}`);
+    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, FORMAT('$%.2f', budget) as budget FROM movies LIMIT ${PAGE_LIMIT} OFFSET ${page * PAGE_LIMIT}`);
 
     const movies = await statement.all();
 
     return movies;
 };
+
+/**
+ * Returns relevant data of the movie indicated by its movieId
+ * @param movieId numerical movieId of movie
+ * @returns Movie,
+ * Details should include: imdb id, title, description, release date, budget, runtime, average rating, genres, original language, production companies
+ * Budget should be displayed in dollars
+ */
+export const getMovieByMovieID = async (movieId: number) => {
+    if(!db) {
+        init();
+    };
+
+    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, FORMAT('$%.2f', budget) as budget, runtime, language, productionCompanies FROM movies WHERE movieId = ${movieId}`);
+
+    const movie = await statement.get();
+
+    return movie;
+}

@@ -1,6 +1,7 @@
 import express, {Express} from 'express';
 import {handler as statusHandler} from './api/status/get';
 import {handler as moviesListHandler} from './api/movies/get';
+import {handler as moviesByIdHandler} from './api/movies/:id/get';
 import {Server} from 'http';
 
 let app: Express, 
@@ -10,6 +11,7 @@ export const startServer = () => {
 
     app.get('/status', statusHandler);
     app.get('/movies', moviesListHandler);
+    app.get('/movies/:id', moviesByIdHandler)
 
     const PORT = process.env.PORT || 3000;
     server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
