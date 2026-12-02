@@ -4,10 +4,12 @@ import { shutDown, startServer } from '../../../../src/server';
 import request from 'supertest';
 import { getMovieByMovieID } from '../../../../src/repositories/moviesRepository';
 import Chance from 'chance';
+import { getAverageRatingForMovieId } from '../../../../src/repositories/ratingsRepository';
 
 describe('/movies/:id GET', () => {
     let app: Express,
         chance = new Chance(),
+        expectedAverageRating: number,
         expectedMovie: any;
 
     beforeAll(async() => {
@@ -23,7 +25,14 @@ describe('/movies/:id GET', () => {
             [chance.word()]: chance.string()
         };
 
+        expectedAverageRating = chance.floating({
+            max: 5,
+            min: 0
+        }),
+
         jest.resetAllMocks();
+
+        (getAverageRatingForMovieId as jest.Mock<typeof getAverageRatingForMovieId>).mockResolvedValue(expectedAverageRating);
 
         (getMovieByMovieID as jest.Mock<typeof getMovieByMovieID>).mockResolvedValue(expectedMovie);
     });
@@ -54,6 +63,9 @@ describe('/movies/:id GET', () => {
         const response = await request(app).get(`/movies/${chance.natural()}`);
 
         expect(response.status).toBe(200);
-        expect(response.body.data).toStrictEqual(expectedMovie);
+        expect(response.body.data).toStrictEqual({
+            ...expectedMovie,
+            averageRating: expectedAverageRating
+        });
     })
 });

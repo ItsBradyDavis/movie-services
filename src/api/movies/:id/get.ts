@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { getMovieByMovieID } from "../../../repositories/moviesRepository";
+import { getAverageRatingForMovieId } from "../../../repositories/ratingsRepository";
 import * as z from "zod";
 
 /**
@@ -29,8 +30,13 @@ export const handler = async(req: Request, res: Response) => {
             });
         }
 
+        const averageRating = await getAverageRatingForMovieId(movieId);
+
         return res.status(200).json({
-            data: movie
+            data: {
+                ...movie,
+                averageRating
+            }
         });
     } catch (error: unknown) {
         const err = error as Error;
