@@ -5,8 +5,8 @@
   "description": "Movie Services API",
   "main": "src/index.js",
   "scripts": {
-    "dev": "tsx --experimental-modules src/app.ts",
-    "test": "jest --verbose ./test"
+    "dev": "tsx --experimental-modules src/index.ts",
+    "test": "jest --verbose --detectOpenHandles ./test"
   },
   "repository": {
     "type": "git",
