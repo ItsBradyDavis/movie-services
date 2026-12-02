@@ -1,29 +1,27 @@
 import { Request, Response } from "express";
-import { listMovies } from "../../repositories/movies";
+import { listMovies } from "../../repositories/moviesRepository";
 import * as z from "zod";
 
 const ListParams = z.object({
     page: z.coerce.number().optional().default(0)
-});
+}).strict();
 
 export const method = 'get';
 
 export const handler = async (req: Request, res: Response) => {
-    let params = ListParams.safeParse(req.params);
+    let queryParams = ListParams.safeParse(req.query);
 
-    if(!params.success) {
+    if (!queryParams.success) {
         return res.status(400).json({
             message: 'bad request params provided',
-            error: params.error.issues
+            error: queryParams.error.issues
         })
     }
 
-    const page = params.data.page;
+    const page = queryParams.data.page;
 
     try {
         const movies = await listMovies(page);
-
-        console.log(movies);
 
         return res.status(200).json({
             data: movies

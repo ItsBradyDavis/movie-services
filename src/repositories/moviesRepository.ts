@@ -8,7 +8,6 @@ const PAGE_LIMIT = 50
 
 const init = () => {
     db = new Database(path.resolve(__dirname, 'movies.db'), {fileMustExist: true});
-    console.log(db);
 };
 
 /**
@@ -16,14 +15,14 @@ const init = () => {
 * Columns should include: imdb id, title, genres, release date, budget
 * Budget is displayed in dollars
  */
-export const listMovies = (page = 0) => {
+export const listMovies = async (page = 0) => {
     if(!db) {
         init();
     };
 
     const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, budget FROM movies LIMIT ${PAGE_LIMIT} OFFSET ${page * PAGE_LIMIT}`);
 
-    const movies = statement.all();
+    const movies = await statement.all();
 
     return movies;
 };
