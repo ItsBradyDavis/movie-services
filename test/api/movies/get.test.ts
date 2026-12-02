@@ -5,11 +5,6 @@ import request from 'supertest';
 import { listMovies } from '../../../src/repositories/moviesRepository';
 import Chance from 'chance';
 
-jest.mock('../../../src/repositories/moviesRepository', () => ({
-    __esModule: true,
-    listMovies: jest.fn()
-}));
-
 describe('/movies GET', () => {
     let app: Express,
         chance = new Chance(),
@@ -56,7 +51,7 @@ describe('/movies GET', () => {
 
     test('should return movies on successful lookup', async () => {
         const response = await request(app).get('/movies');
-        
+
         expect(response.status).toBe(200);
     });
 });
