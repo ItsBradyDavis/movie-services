@@ -7,8 +7,10 @@ import Chance from 'chance';
 
 describe('/movies GET', () => {
     let app: Express,
-        chance = new Chance(),
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         expectedMovies: any[];
+
+    const chance = new Chance();
     beforeAll(async () => {
         app = await startServer();
     });

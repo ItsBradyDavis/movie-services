@@ -9,7 +9,7 @@ const ListParams = z.object({
 export const method = 'get';
 
 export const handler = async (req: Request, res: Response) => {
-    let queryParams = ListParams.safeParse(req.query);
+    const queryParams = ListParams.safeParse(req.query);
 
     if (!queryParams.success) {
         return res.status(400).json({
