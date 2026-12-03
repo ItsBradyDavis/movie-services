@@ -1,0 +1,25 @@
+
+GET http://localhost:3000/movies
+Content-Type: application/json
+###
+
+GET http://localhost:3000/movies?page=3
+Content-Type: application/json
+###
+
+GET http://localhost:3000/movies/2
+Content-Type: application/json
+###
+
+GET http://localhost:3000/movies/year/1984
+Content-Type: application/json
+###
+
+GET http://localhost:3000/movies/genre/18
+Content-Type: application/json
+###
+
+GET http://localhost:3000/movies/genre/18?page=2
+Content-Type: application/json
+###
+
