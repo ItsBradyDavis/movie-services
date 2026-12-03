@@ -67,4 +67,33 @@ export const getMoviesByYear = async (year: number, page: number = 0, sortOrder:
     const movies = await statement.all();
 
     return movies;
+};
+
+/**
+ * * List is paginated: 50 movies per page, the page can be altered with the `page` query params
+* Columns include: imdb id, title, genres, release date, budget
+ * @param genre numeric id of the genre.
+ * @param page 
+ * @returns 
+ */
+export const getMoviesByGenre = async (genre: number, page: number = 0) => {
+    if(!db) {
+        init();
+    }
+
+    /**
+     * If we want to change this to get by the genre name instead of ID, 
+     * replace $.id with $.name & update the typing & zod stuff accordingly
+     */
+    const statement = db.prepare(`SELECT imdbId, title, genres, releaseDate, FORMAT('$%.2f', budget) as budget
+        FROM movies
+        WHERE EXISTS (
+        SELECT 1
+        FROM json_each(movies.genres)
+        WHERE json_extract(json_each.value, '$.id') = ${genre}
+        ) LIMIT ${PAGE_LIMIT} OFFSET ${PAGE_LIMIT * page}`);
+        
+    const movies = await statement.all();
+
+    return movies;
 }
