@@ -8,9 +8,11 @@ import { getAverageRatingForMovieId } from '../../../../src/repositories/ratings
 
 describe('/movies/:id GET', () => {
     let app: Express,
-        chance = new Chance(),
         expectedAverageRating: number,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         expectedMovie: any;
+
+    const chance = new Chance()
 
     beforeAll(async() => {
         app = await startServer();
@@ -28,7 +30,7 @@ describe('/movies/:id GET', () => {
         expectedAverageRating = chance.floating({
             max: 5,
             min: 0
-        }),
+        });
 
         jest.resetAllMocks();
 

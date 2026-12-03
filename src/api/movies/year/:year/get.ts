@@ -21,7 +21,7 @@ export const handler = async (req: Request, res: Response) => {
         })
     }
 
-    let queryParams = QueryParams.safeParse(req.query);
+    const queryParams = QueryParams.safeParse(req.query);
 
     if (!queryParams.success) {
         console.log('qp bad');

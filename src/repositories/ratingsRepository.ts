@@ -4,8 +4,6 @@ const __dirname = import.meta.dirname;
 
 let db: DbType;
 
-const PAGE_LIMIT = 50
-
 const init = () => {
     db = new Database(path.resolve(__dirname, 'ratings.db'), {fileMustExist: true});
 };
