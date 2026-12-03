@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { getMovieByMovieID } from "./src/repositories/moviesRepository";
+import { getMovieByMovieID, getMoviesByYear } from "./src/repositories/moviesRepository";
 import { getAverageRatingForMovieId } from "./src/repositories/ratingsRepository";
 
 // Test setup so we don't have to worry about spinning up the DB for unit tests
@@ -7,7 +7,8 @@ import { getAverageRatingForMovieId } from "./src/repositories/ratingsRepository
 jest.mock('./src/repositories/moviesRepository', () => ({
     __esModule: true,
     listMovies: jest.fn(),
-    getMovieByMovieID: jest.fn()
+    getMovieByMovieID: jest.fn(),
+    getMoviesByYear: jest.fn()
 }));
 
 jest.mock("./src/repositories/ratingsRepository", () => ({
