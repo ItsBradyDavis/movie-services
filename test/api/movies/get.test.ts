@@ -14,7 +14,7 @@ describe('/movies GET', () => {
     });
 
     afterAll(async() => {
-        shutDown();
+        await shutDown();
     });
 
     beforeEach(() => {
