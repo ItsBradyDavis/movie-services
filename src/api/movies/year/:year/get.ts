@@ -14,7 +14,6 @@ export const handler = async (req: Request, res: Response) => {
     const yearParam = z.coerce.number().safeParse(req.params.year);
 
     if (!yearParam.success) {
-        console.log('year bad')
         return res.status(400).json({
             message: 'bad year param provided',
             error: yearParam.error.issues
@@ -24,7 +23,6 @@ export const handler = async (req: Request, res: Response) => {
     const queryParams = QueryParams.safeParse(req.query);
 
     if (!queryParams.success) {
-        console.log('qp bad');
         return res.status(400).json({
             message: 'bad request params provided',
             error: queryParams.error.issues
